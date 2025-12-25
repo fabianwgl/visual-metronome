@@ -1,0 +1,14 @@
+{
+  "name": "visual-tempo",
+  "version": "0.1.0",
+  "description": "Minimal visual tempo click app for musicians",
+  "main": "main.js",
+  "author": "",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "^29.0.0"
+  }
+}

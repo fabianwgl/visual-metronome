@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Visual Tempo</title>
+    <link rel="icon" href="assets/metronome-logo.svg" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="hero">
+        <p class="eyebrow">Visual Tempo</p>
+        <h1>Feel the pulse, see the click.</h1>
+      </header>
+
+      <section class="panel">
+        <div class="tempo-block">
+          <label for="tempoInput">Tempo</label>
+          <div class="tempo-row">
+            <input
+              id="tempoInput"
+              type="number"
+              min="60"
+              max="180"
+              step="1"
+              value="120"
+            />
+            <span class="unit">BPM</span>
+          </div>
+        </div>
+
+        <div class="tempo-block">
+          <label for="signatureSelect">Time signature</label>
+          <div class="tempo-row">
+            <select id="signatureSelect">
+              <option value="2">2/4</option>
+              <option value="3">3/4</option>
+              <option value="4" selected>4/4</option>
+              <option value="5">5/4</option>
+              <option value="6">6/8</option>
+              <option value="7">7/8</option>
+            </select>
+            <span class="unit">BEATS</span>
+          </div>
+        </div>
+
+        <div class="controls">
+          <button id="startStopBtn" class="primary">Stop</button>
+          <button id="muteBtn" class="ghost">Mute</button>
+        </div>
+
+        <div class="status-row">
+          <span id="statusText">Running</span>
+          <span class="hint">Space to start/stop</span>
+        </div>
+      </section>
+    </main>
+
+    <script src="renderer.js"></script>
+  </body>
+</html>

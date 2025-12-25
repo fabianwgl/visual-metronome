@@ -1,0 +1,187 @@
+:root {
+  color-scheme: light dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  --bg: #050505;
+  --text: #f6f2ea;
+  --panel: rgba(255, 255, 255, 0.08);
+  --panel-border: rgba(255, 255, 255, 0.18);
+  --muted: rgba(246, 242, 234, 0.65);
+  --button-bg: #f6f2ea;
+  --button-text: #0e0e0e;
+  --ghost-border: rgba(246, 242, 234, 0.45);
+  margin: 0;
+  min-height: 100vh;
+  background: radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.06), rgba(0, 0, 0, 0.95))
+      fixed,
+    var(--bg);
+  color: var(--text);
+  font-family: "Avenir Next", "Futura", "Gill Sans", "Trebuchet MS", sans-serif;
+  transition: background-color 120ms ease, color 120ms ease;
+  -webkit-app-region: drag;
+}
+
+body.flash {
+  --bg: #f6f2ea;
+  --text: #0e0e0e;
+  --panel: rgba(0, 0, 0, 0.08);
+  --panel-border: rgba(0, 0, 0, 0.18);
+  --muted: rgba(14, 14, 14, 0.65);
+  --button-bg: #0e0e0e;
+  --button-text: #f6f2ea;
+  --ghost-border: rgba(14, 14, 14, 0.45);
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 56px 28px 40px;
+}
+
+.hero {
+  animation: rise 0.6s ease both;
+}
+
+.hero .eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.36em;
+  font-size: 0.7rem;
+  margin: 0 0 12px;
+  color: var(--muted);
+}
+
+.hero h1 {
+  font-size: 1.8rem;
+  margin: 0;
+  line-height: 1.2;
+}
+
+.panel {
+  border-radius: 20px;
+  border: 1px solid var(--panel-border);
+  background: linear-gradient(140deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02));
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  animation: rise 0.8s ease 0.1s both;
+  backdrop-filter: blur(6px);
+}
+
+.tempo-block label {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  color: var(--muted);
+}
+
+.tempo-row {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.tempo-row input {
+  width: 140px;
+  font-size: 2.4rem;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--panel-border);
+  color: var(--text);
+  padding: 6px 0;
+  outline: none;
+}
+
+.tempo-row select {
+  width: 140px;
+  font-size: 2rem;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--panel-border);
+  color: var(--text);
+  padding: 6px 0;
+  outline: none;
+  appearance: none;
+  cursor: pointer;
+}
+
+.tempo-row input:focus {
+  border-bottom-color: var(--text);
+}
+
+.tempo-row select:focus {
+  border-bottom-color: var(--text);
+}
+
+.tempo-row .unit {
+  font-size: 1rem;
+  letter-spacing: 0.2em;
+  color: var(--muted);
+}
+
+.controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+button {
+  font-family: inherit;
+  border-radius: 999px;
+  border: none;
+  padding: 12px 18px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: transform 120ms ease, background-color 120ms ease, color 120ms ease,
+    border 120ms ease;
+  -webkit-app-region: no-drag;
+}
+
+input,
+label,
+select,
+textarea {
+  -webkit-app-region: no-drag;
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+.primary {
+  background: var(--button-bg);
+  color: var(--button-text);
+}
+
+.ghost {
+  background: transparent;
+  border: 1px solid var(--ghost-border);
+  color: var(--text);
+}
+
+.status-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

@@ -2,7 +2,7 @@
 
 A minimal Electron metronome for musicians with visual flashes and click accents.
 
-![Visual Tempo app preview](ss.png)
+![Visual Tempo app preview](./ss.png)
 
 ## Features
 - Tempo range 60–180 BPM
